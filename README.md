@@ -11,7 +11,7 @@ The skill helps an agent turn an overlapping documentation surface into a small,
 - Requiring self-contained responsibility and maintenance headers for Fact, State, and Record documents.
 - Using ambiguity-sensitive semantic labels in Deliverables without imposing governance boilerplate.
 - Reducing duplicated maintenance and avoiding both oversized files and fragmented document surfaces.
-- Preserving append-only records and minute-precision timestamps without inventing historical times.
+- Preserving historical records and distinguishing them from current rules and state.
 - Rewiring active reading paths and physically archiving superseded material when appropriate.
 - Supporting a separate worktree and independent comparative review for large refactoring-style governance work.
 
@@ -22,7 +22,6 @@ Use the skill when you need to:
 - initialize documentation governance in a new repository;
 - audit or consolidate overlapping active documents;
 - separate stable rules, current state, history, and near-term deliverables;
-- repair Markdown log conventions or record boundaries;
 - establish an archive boundary and a reliable reading order.
 
 Do not use it for a routine status update, a one-off prose edit, or a code refactor that does not change documentation governance.
@@ -50,18 +49,6 @@ cp -R document-governance ~/.claude/skills/document-governance
 
 Other runtimes may use a repository-local `.github/skills/` directory or another configured skills path. Keep `SKILL.md` at the skill directory root and preserve the `assets/`, `references/`, and `scripts/` subdirectories.
 
-## Log Utilities
-
-The scripts validate and optionally repair Markdown logs while preserving existing timestamp precision and block order rules:
-
-```sh
-python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
-python3 -B scripts/normalize_markdown_logs.py --help
-python3 -B scripts/reorder_markdown_logs.py --help
-```
-
-Use check-only modes before any modifying operation. Do not use the scripts to invent missing historical times or to resolve an explicitly unresolved clock conflict.
-
 ## Repository Layout
 
 ```text
@@ -71,10 +58,14 @@ assets/document-class-templates.zh-CN.md  Simplified Chinese templates
 assets/log-header-template.md             English Record log template
 assets/log-header-template.zh-CN.md      Simplified Chinese Record log template
 references/refactoring-governance.md      Large-scale governance refactoring workflow
-scripts/normalize_markdown_logs.py       Markdown log normalization utility
-scripts/reorder_markdown_logs.py         Markdown log ordering utility
-scripts/test_markdown_logs.py             Regression tests for both utilities
+scripts/                                 Optional helpers and tests for the supplied Record log format
 ```
+
+### Template-Specific Helpers
+
+The bundled scripts support only the Markdown Record logs defined by this skill's log templates: a preamble followed by timestamped record headings and subordinate body headings. They are maintenance helpers for repositories adopting that convention, not general log formatters or validators. Other logs and changelog formats are outside their intended scope; recognizing a date does not establish compatibility.
+
+Before using them, confirm the document follows that structure and its local rules permit the intended repair. Start with `--check` and inspect any resulting diff. Script regressions: `python3 -B -m unittest discover -s scripts -p 'test_*.py' -v`.
 
 ## License
 

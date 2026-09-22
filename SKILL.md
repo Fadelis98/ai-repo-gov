@@ -1,7 +1,7 @@
 ---
 name: document-governance
-description: 'Establish or repair repository documentation governance: persist local rules in GOVERNANCE.md, clarify Fact/State/Record/Deliverable responsibilities, reduce duplication and fragmentation, and preserve traceable history. Use when initializing a documentation system, auditing or restructuring existing docs, or repairing log conventions; not for routine status updates or ordinary prose edits.'
-argument-hint: 'Specify the repository or documents, the goal (initialize, audit, reorganize, or repair logs), and any language or preservation constraints.'
+description: 'Establish or improve repository documentation governance: persist local rules in GOVERNANCE.md, clarify Fact/State/Record/Deliverable responsibilities, reduce duplication and fragmentation, and preserve traceable history. Use when initializing, auditing, or restructuring a documentation system; not for routine status updates, ordinary prose edits, or general log processing.'
+argument-hint: 'Specify the repository or document set, the governance goal (initialize, audit, or restructure), and any language or preservation constraints.'
 user-invocable: true
 ---
 
@@ -11,12 +11,12 @@ Use this skill when a user wants a repository or notes workspace to have a coher
 
 Use a governance session to install the agreed rules in the repository and in individual document headers. Routine writeback should follow those local instructions without requiring another invocation of this skill.
 
-This skill generalizes markdown-log governance into a broader document-governance workflow:
+The workflow organizes documentation around reader needs and maintenance responsibilities:
 
 - classify documents by lifecycle role;
 - collapse overlapping active documents;
 - archive or demote superseded documents;
-- preserve append-only record behavior for logs;
+- preserve historical records and their relationship to current guidance;
 - leave a smaller, clearer active surface for future sessions.
 
 ## When To Use
@@ -27,12 +27,12 @@ Use it for:
 - consolidating too many active docs into a leaner set;
 - introducing Fact / State / Record / Deliverable governance;
 - separating stable rules from current state and historical logs;
-- migrating markdown logs while preserving append-only audit trails;
 - setting read order and archive boundaries for a repo.
 
 Do not use it for:
 
 - routine status/log writeback or one-off prose edits that can follow the repository and document-local rules;
+- processing arbitrary logs or changelogs; the bundled scripts are specific to this skill's Record log templates;
 - codebase refactors that do not change documentation governance;
 - pure content writing where lifecycle class and document boundaries are already clear.
 
@@ -182,31 +182,13 @@ Archive readmes should explain:
 
 ### 6. Preserve Record Semantics Separately
 
-For log-like documents, keep the stricter record workflow.
+Preserve existing Record content and its stated maintenance rules. For new logs adopting this skill's templates, use actual minute-precision headings (`## YYYY-MM-DD HH:mm | Title`) and declare the timezone. Keep historical date-only and ISO timestamps at their recorded precision; do not invent missing times.
 
-Use the log sub-workflow when the target file is truly a Record document such as:
+The bundled [heading normalization](./scripts/normalize_markdown_logs.py) and [record ordering](./scripts/reorder_markdown_logs.py) scripts are optional helpers for that template structure only: a preamble, timestamped entry headings, and subordinate body headings. Record classification or a recognizable timestamp alone does not make a document compatible. Do not apply them to general logs, arbitrary changelogs, or other Record layouts.
 
-- changelogs;
-- engineering journals;
-- experiment or verification logs;
-- milestone execution logs.
+For a compatible log whose repair is in scope, use `--check` first and inspect any modifying diff. Preserve preambles, entry content and boundaries, and equal-time order. The scripts compare available date/time precision and explicit timezone offsets, but do not infer a timezone from prose; resolve mixed local/offset conventions, uncertain times, or clock conflicts before reordering.
 
-For log files:
-
-1. require new entries to use actual minute-precision timestamps and the log's declared timezone;
-2. preserve existing entries, preamble, and dated-block boundaries; do not invent missing historical times;
-3. use `--check` first with [normalize_markdown_logs.py](./scripts/normalize_markdown_logs.py) or [reorder_markdown_logs.py](./scripts/reorder_markdown_logs.py);
-4. run modifying normalization or reordering only when that repair is in scope, and inspect the resulting diff. Preserve equal-time order unless explicitly directed otherwise.
-
-The preferred new heading is `## YYYY-MM-DD HH:mm | Title`. Both scripts also accept existing date-only headings and ISO timestamps, preserving their written precision:
-
-- `## 2026-09-21 18:05 | milestone title`
-- `## 2026-05-15 — milestone title` (legacy date-only)
-- `## 2026-05-15T13:53:39+08:00 | milestone title`
-
-Sorting uses available hours, minutes, and seconds; explicit timezone offsets are normalized for comparison. Date-only entries retain their original text, and equal keys retain their original order by default. Do not sort a log with mixed local/offset time conventions or known clock conflicts until its ordering policy is explicitly resolved; scripts do not infer a timezone from prose.
-
-Use the language-appropriate log template listed above when creating a fresh Record log. Timestamp syntax and script behavior are the same in both languages. Run the script regressions with `python3 -B -m unittest discover -s scripts -p 'test_*.py' -v` from the skill directory.
+Use the language-appropriate template listed above for a new log. Installing governance rules does not require running either helper.
 
 ### 7. Rewire the Entry Chain
 
@@ -269,7 +251,7 @@ When applying this skill as an agent workflow:
 4. Propose the lean active set.
 5. Archive or demote superseded docs physically.
 6. Rewrite the remaining active docs so they are self-sufficient.
-7. Install repository rules and local maintenance headers; check logs without rewriting history outside the agreed repair scope.
+7. Install repository rules and local maintenance headers; preserve Record semantics and use template-specific helpers only where applicable and in scope.
 8. Verify the active-doc chain. For refactoring-style governance, follow the separate worktree and independent-subagent acceptance gate before merging.
 9. Surface any remaining ambiguity instead of silently inventing a class or role.
 
@@ -278,7 +260,7 @@ When applying this skill as an agent workflow:
 - `/document-governance Audit this repo's docs and collapse them into Fact / State / Record / Deliverable.`
 - `/document-governance Turn these overlapping bootstrap and status docs into one Fact document and one State document.`
 - `/document-governance Move superseded design docs into archive and update the active read order.`
-- `/document-governance Migrate this execution log to a proper append-only Record document without disturbing same-day entries.`
+- `/document-governance Clarify which documents own current state and which preserve historical decisions.`
 - `/document-governance Review whether this workspace has too many active Deliverables and suggest a leaner set.`
 
 ## Ambiguities To Surface
