@@ -30,6 +30,7 @@ Turn recurring failures into permanent machine-enforced guardrails and keep docu
    - Delete redundant prose in `AGENTS.md` once types/lints enforce the rule.
    - Check doc-metadata sync: ensure spec headers (`Draft` vs `Frozen`), package/crate counts, and `docs/feature-map/` match reality and `docs/CONTROL.md`.
    - Verify no `HUMAN_GATE` in `docs/CONTROL.md` was downgraded without explicit user sign-off, and never mistake proposals or stale-version test runs for current acceptance.
+   - **ADR gap review**: Check whether the closing phase introduced any new build/delivery target, data packaging seam, cross-layer contract, or engine workaround not covered by existing `docs/adr/` entries; if so, record a concise 20–40 line ADR with explicit `Revisit Conditions`.
    - **Physical archive boundary**: Move superseded plans, retired baseline docs, and closed-phase tables out of `docs/CONTROL.md` / active directories into `docs/archive/` (or an append-only `Record` log) rather than leaving "do not use" files in active folders.
    - **Cold-start recovery check** (at milestone closes): Verify that a fresh session reading only active docs (`AGENTS.md` → `docs/CONTROL.md` → linked owners) can reconstruct the goal, current state, open blockers, and next action without prior chat history. For large-scale doc restructuring, delegate to `document-governance` (separate worktree + independent full-source comparative review).
    - Audit test density across recently added domains/modules.
