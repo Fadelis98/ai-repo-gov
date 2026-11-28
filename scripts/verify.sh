@@ -221,7 +221,7 @@ results.append({
 
 # Stage 3: script_tests
 script_cmds = [
-    ("shell_syntax", ["bash", "-n", "scripts/install.sh", "scripts/verify.sh"]),
+    ("shell_syntax", ["bash", "-n", "scripts/install.sh", "scripts/install-hooks.sh", "scripts/verify.sh", ".githooks/pre-commit"]),
     ("install_dry_run", ["./scripts/install.sh", "--dry-run", "--target", "antigravity"]),
     (
         "markdown_log_tests",

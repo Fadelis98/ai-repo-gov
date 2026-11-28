@@ -78,9 +78,10 @@ skills/
 
 ## Verification
 
-Run the repository self-check before committing or distributing:
+Enable the local pre-commit gate once after cloning, then run the repository self-check before committing or distributing:
 
 ```bash
+./scripts/install-hooks.sh
 ./scripts/verify.sh --json
 ./scripts/verify.sh --require-clean --json
 ```

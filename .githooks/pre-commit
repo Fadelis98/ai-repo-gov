@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+echo "[HOOK][pre-commit] Running ai-repo-gov verification gate..."
+"${REPO_ROOT}/scripts/verify.sh"
