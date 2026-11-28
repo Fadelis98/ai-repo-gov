@@ -1,0 +1,18 @@
+{
+  "name": "ai-repo-gov",
+  "displayName": "AI Repo Governance",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "description": "AI-native repository governance suite: Day-0 repo bootstrap, semantic document lifecycle governance, 5-step architecture sketches, executable verification CLIs, and two-strike error hardening.",
+  "suggestedPrompts": [
+    "Bootstrap AI-native engineering and documentation governance for this repository",
+    "Audit and consolidate overlapping docs into Fact, State, Record, and Deliverable roles",
+    "Audit recent commits and convert recurring bugs into self-tested lint rules"
+  ],
+  "author": {
+    "name": "Fadelis98",
+    "url": "https://github.com/Fadelis98"
+  },
+  "homepage": "https://github.com/Fadelis98/ai-repo-gov",
+  "repository": "https://github.com/Fadelis98/ai-repo-gov"
+}

@@ -90,7 +90,7 @@ Deliverables do not need class, responsibility, or maintenance headers. Their wr
 
 ### Language and Template Selection
 
-- For a repository with GOVERNANCE.md, read and respect its language, terminology, labels, and maintenance rules before choosing or adapting templates. Reuse equivalent local rules in repositories governed elsewhere. Do not replace existing conventions merely to match this skill; change them only when explicitly in scope.
+- For a repository with GOVERNANCE.md (or an equivalent established rule entrypoint such as `AGENTS.md` paired with `docs/CONTROL.md`, e.g., initialized with `repo-bootstrap`), read and respect its language, terminology, labels, and maintenance rules before choosing or adapting templates. Reuse equivalent local rules in repositories governed elsewhere. Do not replace existing conventions or create a competing `GOVERNANCE.md` merely to match this skill; change them only when explicitly in scope.
 - For a new repository, follow the user's explicit language requirement; otherwise use the user's interaction language. If the intended documentation language remains ambiguous, clarify it. The English language of this skill does not determine the repository's language.
 - Select one appropriate template version rather than generating duplicate English and Chinese documents by default. For bilingual or other-language requirements, adapt the templates without changing their maintenance semantics. Persist the chosen language and label conventions in GOVERNANCE.md during initialization.
 
@@ -192,7 +192,7 @@ Use the language-appropriate template listed above for a new log. Installing gov
 
 ### 7. Rewire the Entry Chain
 
-Install the agreed maintenance rules in GOVERNANCE.md when initializing a documentation system, and in Fact, State, and Record headers. For existing repositories, respect GOVERNANCE.md and reuse the established rule files; do not create a competing rule document merely to host the skill's wording. Daily maintenance follows these installed rules, not a requirement to reload this skill.
+Install the agreed maintenance rules in GOVERNANCE.md when initializing a standalone documentation system, and in Fact, State, and Record headers. For existing repositories (including codebases governed via `AGENTS.md` and `docs/CONTROL.md`), respect the established rule files and reuse them; do not create a competing rule document merely to host the skill's wording. Daily maintenance follows these installed rules, not a requirement to reload this skill.
 
 After consolidation, make sure the active docs explicitly tell a future reader:
 

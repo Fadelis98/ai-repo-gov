@@ -1,0 +1,18 @@
+{
+  "name": "ai-repo-gov",
+  "description": "AI-native repository engineering and documentation governance suite",
+  "owner": {
+    "name": "Fadelis98"
+  },
+  "plugins": [
+    {
+      "name": "ai-repo-gov",
+      "description": "AI-native repository governance suite: Day-0 repo bootstrap, semantic document lifecycle governance, 5-step architecture sketches, executable verification CLIs, and two-strike error hardening.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "Fadelis98"
+      }
+    }
+  ]
+}

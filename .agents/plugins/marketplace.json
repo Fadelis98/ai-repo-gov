@@ -1,0 +1,20 @@
+{
+  "name": "ai-repo-gov",
+  "interface": {
+    "displayName": "AI Repo Governance"
+  },
+  "plugins": [
+    {
+      "name": "ai-repo-gov",
+      "source": {
+        "source": "url",
+        "url": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

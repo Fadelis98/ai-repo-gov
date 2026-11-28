@@ -1,0 +1,39 @@
+{
+  "name": "ai-repo-gov",
+  "version": "1.0.0",
+  "description": "AI-native repository governance suite: Day-0 repo bootstrap, semantic document lifecycle governance, 5-step architecture sketches, executable verification CLIs, and two-strike error hardening.",
+  "author": {
+    "name": "Fadelis98",
+    "url": "https://github.com/Fadelis98"
+  },
+  "homepage": "https://github.com/Fadelis98/ai-repo-gov",
+  "repository": "https://github.com/Fadelis98/ai-repo-gov",
+  "keywords": [
+    "ai-native",
+    "repo-governance",
+    "document-governance",
+    "architecture",
+    "verification",
+    "linting"
+  ],
+  "skills": "./skills/",
+  "hooks": {},
+  "interface": {
+    "displayName": "AI Repo Governance",
+    "shortDescription": "Day-0 repo bootstrap, doc lifecycle governance, architecture sketches, verification CLIs, and error hardening",
+    "longDescription": "A 5-skill AI-native repository governance suite covering Day-0 engineering guardrails, Fact/State/Record/Deliverable document governance, 5-step architecture design loops, executable verification CLIs, and two-strike hardening.",
+    "developerName": "Fadelis98",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Bootstrap AI-native engineering and documentation governance for this repository",
+      "Audit and consolidate overlapping docs into Fact, State, Record, and Deliverable roles",
+      "Run the 5-step architecture sketch loop before introducing a new module boundary"
+    ],
+    "websiteURL": "https://github.com/Fadelis98/ai-repo-gov",
+    "logo": "./assets/logo.svg"
+  }
+}
