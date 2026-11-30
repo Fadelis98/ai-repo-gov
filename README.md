@@ -88,4 +88,4 @@ Enable the local pre-commit gate once after cloning, then run the repository sel
 
 ## License
 
-No license has been declared yet. Until one is added, reuse and redistribution should follow the repository owner's explicit permission.
+Licensed under the [MIT License](LICENSE).
